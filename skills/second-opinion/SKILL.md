@@ -58,19 +58,25 @@ OpenAI's open-source coding agent.
 Good for: strong code reasoning and an opinion from a non-Google, non-Anthropic
 model — valuable independence for consensus.
 
-## Tool: Grok CLI (`grok`)
+## Tool: Grok CLI — Grok Build (`grok`)
 
-xAI's Grok models from the terminal. The widely-used open-source CLI is
-`superagent-ai/grok-cli`, published as `@vibe-kit/grok-cli` (binary `grok`); xAI
-also exposes Grok via API.
+xAI's **official** terminal coding agent, [**Grok Build**](https://x.ai/cli)
+(binary `grok`), an agentic CLI in the same class as Claude Code / Codex. Prefer
+this over third-party Grok CLIs (e.g. `@vibe-kit/grok-cli`).
 
-- **Headless / non-interactive:** `grok -p "PROMPT"` or pipe `echo "PROMPT" | grok`.
-  **Verify with `grok --help`** — invocation varies by distribution.
-- **Model:** typically `-m grok-...` / a `--model` flag; check help.
-- **Auth:** `GROK_API_KEY` or `XAI_API_KEY` in the environment.
-- **Install:** `npm install -g @vibe-kit/grok-cli` — confirm the current package
-  name against the repo.
-- **Fallback:** if no CLI is present but `XAI_API_KEY` is set, you may call the xAI
+- **Headless / non-interactive:** `grok -p "PROMPT"` runs one-shot without the TUI
+  and prints the result. Add `--output-format text|json|streaming-json` for
+  machine-readable output. **Verify with `grok --help`** as flags evolve.
+- **CI-friendly flags:** `--no-auto-update` (skip background update checks) and
+  `--always-approve` (skip interactive approvals) for scripts/CI.
+- **Model:** runs on xAI's purpose-built `grok-build-0.1` by default; a `--model`
+  flag may be available — check `grok --help`.
+- **Auth:** interactive browser sign-in on first `grok` launch (SuperGrok / X
+  Premium+). For headless servers / CI, set `GROK_CODE_XAI_API_KEY="xai-..."`
+  (an `XAI_API_KEY` from the xAI developer console).
+- **Install:** `curl -fsSL https://x.ai/cli/install.sh | bash` — puts a `grok`
+  binary on your PATH.
+- **Fallback:** if the CLI is absent but `XAI_API_KEY` is set, you may call the xAI
   REST API with `curl` (OpenAI-compatible `/v1/chat/completions` on `api.x.ai`).
 
 Good for: a third independent model family; Grok often has a distinct style/opinion.
