@@ -1,0 +1,24 @@
+{
+  "name": "second-opinion",
+  "version": "0.1.0",
+  "description": "Teaches Claude Code to consult other AI coding CLIs (Gemini, Codex, Grok, Aider, Warp, vibe-tools, and more) to get an independent second opinion on a question, design, review, or bug.",
+  "author": {
+    "name": "fingerskier",
+    "email": "fingerskier@gmail.com"
+  },
+  "homepage": "https://github.com/fingerskier/second-opinion-claude-plugin",
+  "repository": "https://github.com/fingerskier/second-opinion-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "second-opinion",
+    "multi-model",
+    "gemini",
+    "codex",
+    "grok",
+    "aider",
+    "warp",
+    "vibe-tools",
+    "code-review",
+    "consensus"
+  ]
+}
