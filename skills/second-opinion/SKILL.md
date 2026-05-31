@@ -98,19 +98,21 @@ Open-source AI pair programmer that edits files in your git repo.
 Good for: "show me how *you* would implement/refactor this" — Aider returns an
 actual concrete diff as its opinion.
 
-## Tool: Warp (`warp`)
+## Tool: Warp — Oz CLI (`oz`)
 
-Warp is an agentic terminal/development environment with built-in AI. It ships a
-headless **Agent CLI**.
+Warp is an agentic development environment with built-in AI agents. Its headless
+command-line interface is the **Oz CLI** (`oz`), made for running agents from
+scripts, CI, and remote machines.
 
-- **Headless / non-interactive:** `warp agent run -p "PROMPT"` (`-p` / `--prompt`;
-  you can pass multiple `--prompt` flags and they're concatenated).
-- **Piping context:** `cat context.txt | warp agent run -p "PROMPT"` (use `-` to
-  combine stdin with a prompt).
-- **MCP:** `--mcp-server` to attach MCP servers.
-- **Auth:** Warp account login (the `warp` binary must be installed and signed in).
-- **Note:** if `command -v warp` fails or `warp agent run --help` doesn't exist on
-  the user's version, skip Warp rather than guessing.
+- **Headless / non-interactive:** `oz agent run --prompt "PROMPT"`.
+- **Output format:** `--output-format text` or `--output-format json` for
+  machine-readable results.
+- **Remote execution:** `oz agent run-cloud --prompt "PROMPT"` runs the agent on a
+  standardized remote machine instead of locally.
+- **Auth:** interactive Warp login, or `WARP_API_KEY="wk-..."` in the environment for
+  headless/CI use.
+- **Note:** the binary is `oz`, not `warp`. If `command -v oz` fails (older Warp, or
+  Oz CLI not installed), skip Warp rather than guessing flags.
 
 Good for: a second opinion from Warp's agent, especially when the user already lives
 in Warp.

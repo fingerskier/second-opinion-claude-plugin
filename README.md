@@ -49,7 +49,7 @@ robust as the tools evolve. Expected non-interactive invocations:
 | [OpenAI Codex CLI](https://github.com/openai/codex) | `codex exec "…"` | `codex login` / `OPENAI_API_KEY` |
 | [Grok CLI](https://github.com/superagent-ai/grok-cli) | `grok -p "…"` | `XAI_API_KEY` / `GROK_API_KEY` |
 | [Aider](https://aider.chat) | `aider --message "…" --chat-mode ask` | provider key |
-| [Warp](https://docs.warp.dev/developers/cli) | `warp agent run -p "…"` | Warp login |
+| [Warp (Oz CLI)](https://docs.warp.dev/platform/cli) | `oz agent run --prompt "…"` | `WARP_API_KEY` / Warp login |
 | [vibe-tools](https://github.com/eastlondoner/vibe-tools) | `vibe-tools ask "…"` · `vibe-tools repo "…"` | provider key(s) |
 
 Fallbacks the plugin will also use if present: [`llm`](https://llm.datasette.io)

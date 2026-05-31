@@ -27,7 +27,7 @@ continue.
 Never assume a tool exists. Probe first, in a single batch:
 
 ```bash
-for t in gemini codex grok aider warp vibe-tools cursor-tools llm ollama; do
+for t in gemini codex grok aider oz warp vibe-tools cursor-tools llm ollama; do
   if command -v "$t" >/dev/null 2>&1; then
     printf '%-12s INSTALLED  -> %s\n' "$t" "$(command -v "$t")"
   else
@@ -52,7 +52,7 @@ codex --help 2>&1 | head -40   # also: codex exec --help
 grok --help 2>&1 | head -40
 aider --help 2>&1 | grep -iE 'message|yes|model|chat|ask' | head -40
 vibe-tools --help 2>&1 | head -40
-warp --help 2>&1 | head -40
+oz agent run --help 2>&1 | head -40   # Warp's headless "Oz" CLI
 ```
 
 The `second-opinion` skill documents the *expected* non-interactive invocation for
@@ -87,7 +87,7 @@ an interactive REPL. Default, version-tolerant invocations (verify against
 | **Grok CLI** | `grok -p "PROMPT"` &nbsp;(or pipe: `echo "PROMPT" | grok`. Verify `--help`) |
 | **Aider** | Opinion only (no edits): `aider --message "PROMPT" --chat-mode ask --no-auto-commits` &nbsp;· to get an actual diff: drop `--chat-mode ask` (see safety note) |
 | **vibe-tools** | `vibe-tools ask "PROMPT" --provider openai` &nbsp;· repo-aware: `vibe-tools repo "PROMPT"` |
-| **Warp** | `warp agent run -p "PROMPT"` &nbsp;(headless agent run; can also pipe via stdin: `cat ctx.txt | warp agent run -p "PROMPT"`) |
+| **Warp (Oz CLI)** | `oz agent run --prompt "PROMPT"` &nbsp;(`--output-format text\|json`; auth via `WARP_API_KEY`. Older/interactive Warp may not ship `oz` — skip if absent) |
 
 Practical notes:
 - Quote prompts safely. For long or multi-line prompts, write the prompt to a temp
@@ -95,8 +95,9 @@ Practical notes:
   or use a heredoc, to avoid shell-quoting bugs.
 - Set a timeout so a hung tool can't block you (e.g. `timeout 180 gemini -p "..."`).
 - Most of these tools need an API key in the environment (e.g. `GEMINI_API_KEY`,
-  `OPENAI_API_KEY`, `XAI_API_KEY`). If a tool errors about auth, report that clearly
-  and move on to the others rather than failing the whole command.
+  `OPENAI_API_KEY`, `XAI_API_KEY`, `WARP_API_KEY`). If a tool errors about auth,
+  report that clearly and move on to the others rather than failing the whole
+  command.
 - **Aider safety:** Aider is a code *editor*. `--chat-mode ask` makes it answer
   without editing — use that for a pure opinion. Without `--chat-mode ask`, Aider
   may modify files in the working tree (and commit unless `--no-auto-commits`); only

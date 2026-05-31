@@ -12,7 +12,7 @@ do the underlying work yourself — you gather and reconcile outside opinions.
 
 1. **Detect installed tools** (only use what's present):
    ```bash
-   for t in gemini codex grok aider warp vibe-tools llm ollama; do
+   for t in gemini codex grok aider oz vibe-tools llm ollama; do
      command -v "$t" >/dev/null 2>&1 && echo "OK $t" || echo "-- $t"
    done
    ```
@@ -32,7 +32,7 @@ do the underlying work yourself — you gather and reconcile outside opinions.
    - Grok:   `timeout 180 grok -p "PROMPT"`
    - Aider (opinion only): `timeout 180 aider --message "PROMPT" --chat-mode ask --no-auto-commits`
    - vibe-tools: `vibe-tools ask "PROMPT" --provider openai`  ·  repo-aware: `vibe-tools repo "PROMPT"`
-   - Warp:   `warp agent run -p "PROMPT"`
+   - Warp (Oz CLI): `oz agent run --prompt "PROMPT"`
    If a tool errors on auth (missing API key), note it and move on — never let one
    tool's failure abort the rest.
 
