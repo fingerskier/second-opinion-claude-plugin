@@ -29,7 +29,7 @@ do the underlying work yourself — you gather and reconcile outside opinions.
    headless invocations (confirm against `--help`):
    - Gemini: `timeout 180 gemini -p "PROMPT"`  (model: `-m gemini-2.5-pro`)
    - Codex:  `timeout 180 codex exec "PROMPT"`  (model: `-m <model>`)
-   - Grok:   `timeout 180 grok -p "PROMPT"`
+   - Grok (official xAI Grok Build): `timeout 180 grok --no-auto-update -p "PROMPT"`
    - Aider (opinion only): `timeout 180 aider --message "PROMPT" --chat-mode ask --no-auto-commits`
    - vibe-tools: `vibe-tools ask "PROMPT" --provider openai`  ·  repo-aware: `vibe-tools repo "PROMPT"`
    - Warp (Oz CLI): `oz agent run --prompt "PROMPT"`

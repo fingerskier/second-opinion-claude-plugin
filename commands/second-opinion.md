@@ -84,7 +84,7 @@ an interactive REPL. Default, version-tolerant invocations (verify against
 |------|---------------------------------|
 | **Gemini CLI** | `gemini -p "PROMPT"` &nbsp;(add `-m gemini-2.5-pro`; or `cat file | gemini -p "..."`) |
 | **OpenAI Codex CLI** | `codex exec "PROMPT"` &nbsp;(headless mode; add `-m MODEL`. Older builds: `codex -q "PROMPT"`) |
-| **Grok CLI** | `grok -p "PROMPT"` &nbsp;(or pipe: `echo "PROMPT" | grok`. Verify `--help`) |
+| **Grok Build (official xAI CLI)** | `grok -p "PROMPT"` &nbsp;(headless; add `--output-format text\|json\|streaming-json`, and `--no-auto-update --always-approve` in CI. Verify `--help`) |
 | **Aider** | Opinion only (no edits): `aider --message "PROMPT" --chat-mode ask --no-auto-commits` &nbsp;· to get an actual diff: drop `--chat-mode ask` (see safety note) |
 | **vibe-tools** | `vibe-tools ask "PROMPT" --provider openai` &nbsp;· repo-aware: `vibe-tools repo "PROMPT"` |
 | **Warp (Oz CLI)** | `oz agent run --prompt "PROMPT"` &nbsp;(`--output-format text\|json`; auth via `WARP_API_KEY`. Older/interactive Warp may not ship `oz` — skip if absent) |
@@ -95,7 +95,7 @@ Practical notes:
   or use a heredoc, to avoid shell-quoting bugs.
 - Set a timeout so a hung tool can't block you (e.g. `timeout 180 gemini -p "..."`).
 - Most of these tools need an API key in the environment (e.g. `GEMINI_API_KEY`,
-  `OPENAI_API_KEY`, `XAI_API_KEY`, `WARP_API_KEY`). If a tool errors about auth,
+  `OPENAI_API_KEY`, `GROK_CODE_XAI_API_KEY`, `WARP_API_KEY`). If a tool errors about auth,
   report that clearly and move on to the others rather than failing the whole
   command.
 - **Aider safety:** Aider is a code *editor*. `--chat-mode ask` makes it answer
